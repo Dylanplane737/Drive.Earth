@@ -43,5 +43,5 @@ This repo is developed AI-first with Claude Code and Codex. If you are an AI age
 - Building footprints © Microsoft
 - Place names © GeoNames
 
-This attribution must remain visible in the game UI at all times.
 
+This attribution must remain visible in the game UI at all times.
