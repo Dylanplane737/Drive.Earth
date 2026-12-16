@@ -44,3 +44,4 @@ This repo is developed AI-first with Claude Code and Codex. If you are an AI age
 - Place names © GeoNames
 
 This attribution must remain visible in the game UI at all times.
+
