@@ -8,7 +8,7 @@ Drive.Earth is a browser-based, 1:1 scale Earth open-world game. The world is NO
 
 ## Stack (assumed — verify, then update this section if it differs)
 
-- Client: three.js (WebGL2), JavaScript/TypeScript, runs in the browser
+- Client: three.js (WebGL2), plain JavaScript (ES modules) bundled with Vite, runs in the browser
 - Map data: OpenFreeMap vector tiles (OpenMapTiles schema) — roads, buildings, water, railways, parks
 - Terrain: Terrarium elevation tiles (AWS Registry of Open Data / Mapterhorn)
 - Vehicle physics: Rapier (WASM) — the only pre-approved new dependency
@@ -39,4 +39,16 @@ The world is built from OpenStreetMap data (ODbL). "© OpenStreetMap contributor
 
 ## Commands
 
-_To be filled in when the build setup lands (M0). Document the exact dev/build/test commands here._
+- `npm install` — install dependencies
+- `npm run dev` — dev server with hot reload
+- `npm run build` — production build to `dist/` (deployed by `.github/workflows/deploy.yml` on push to `main`)
+- No test runner yet.
+
+## Code map (M0)
+
+- `src/main.js` — renderer, scene, player controller (walk/fly), main loop.
+- `src/geo.js` — Web Mercator helpers; world units are metres from a movable origin.
+- `src/world/streamer.js` — decides which z14 tiles to load around the player, owns the worker pool, turns results into meshes.
+- `src/world/tile.worker.js` — fetches a tile, builds roads/buildings/water/land as one vertex-coloured mesh buffer set.
+- `src/world/mvt.js`, `src/world/earclip.js` — dependency-free vector tile decoder and polygon triangulation (holes ignored for now).
+- Not built yet: terrain elevation, Microsoft footprints, GeoNames, origin re-basing for long trips.
